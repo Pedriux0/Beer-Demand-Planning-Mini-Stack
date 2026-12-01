@@ -5,6 +5,8 @@ A lightweight, end-to-end demand planning and production scheduling system.
 Built with **Python (Pandas/Scikit-Learn)** for the pipeline and **React (Vite)** for the dashboard.
 Automated via **GitHub Actions** and hosted on **GitHub Pages**.
 
+> **Status: in progress.** The pipeline and its tests run in CI. The dashboard is not published on GitHub Pages yet.
+
 ![Architecture](docs/architecture.png) *See docs/ARCHITECTURE.md for diagram*
 
 ## Features
