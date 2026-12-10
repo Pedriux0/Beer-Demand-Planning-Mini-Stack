@@ -12,8 +12,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: "pages"
-  cancel-in-progress: false
+  group: "ci-${{ github.ref }}"
+  cancel-in-progress: true
 
 jobs:
   pipeline:
@@ -62,13 +62,9 @@ jobs:
           name: dashboard-data
           path: dashboard/public/data
 
-  build-deploy:
+  build-dashboard:
     needs: pipeline
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: write # deploy to GitHub Pages
-      id-token: write # deploy-pages verifies the deployment with OIDC
     timeout-minutes: 20
     steps:
       - name: Checkout
@@ -91,24 +87,8 @@ jobs:
 
       - name: Install Node Deps
         working-directory: ./dashboard
-        env:
-          NPM_CONFIG_OPTIONAL: "true"
-        run: npm install --include=optional --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
       - name: Build Dashboard
         working-directory: ./dashboard
-        env:
-          CSS_TRANSFORMER_WASM: "1"
         run: npm run build
-
-      - name: Setup Pages
-        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
-
-      - name: Upload Pages Artifact
-        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
-        with:
-          path: './dashboard/dist'
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
