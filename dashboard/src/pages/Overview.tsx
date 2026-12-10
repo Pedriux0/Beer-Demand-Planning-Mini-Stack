@@ -39,7 +39,7 @@ const Overview = () => {
 
     useEffect(() => {
         // Load Forecast Metrics
-        Papa.parse<MetricData>('/data/forecast_metrics.csv', {
+        Papa.parse<MetricData>(`${import.meta.env.BASE_URL}data/forecast_metrics.csv`, {
             download: true,
             header: true,
             complete: (results) => {
@@ -54,13 +54,13 @@ const Overview = () => {
         });
 
         // Load Pipeline Report
-        fetch('/data/pipeline_report.json')
+        fetch(`${import.meta.env.BASE_URL}data/pipeline_report.json`)
             .then(res => res.json())
             .then(data => setDqReport(data))
             .catch(err => console.error("Failed to load pipeline report", err));
 
         // Load Product Catalog
-        Papa.parse<ProductRow>('/data/dim_product.csv', {
+        Papa.parse<ProductRow>(`${import.meta.env.BASE_URL}data/dim_product.csv`, {
             download: true,
             header: true,
             complete: (results) => {

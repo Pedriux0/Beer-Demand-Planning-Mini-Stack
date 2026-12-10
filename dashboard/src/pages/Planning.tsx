@@ -19,7 +19,7 @@ const Planning = () => {
     const [plan, setPlan] = useState<PlanRow[]>([]);
 
     useEffect(() => {
-        Papa.parse<PlanRow>('/data/production_plan_weekly.csv', {
+        Papa.parse<PlanRow>(`${import.meta.env.BASE_URL}data/production_plan_weekly.csv`, {
             download: true,
             header: true,
             complete: (results) => {
@@ -31,7 +31,7 @@ const Planning = () => {
     const downloadCsv = () => {
         // Simple client-side download trigger since file is already static
         const link = document.createElement('a');
-        link.href = '/data/production_plan_weekly.csv';
+        link.href = `${import.meta.env.BASE_URL}data/production_plan_weekly.csv`;
         link.download = 'production_plan_weekly.csv';
         document.body.appendChild(link);
         link.click();

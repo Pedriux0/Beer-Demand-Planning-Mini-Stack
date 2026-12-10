@@ -56,12 +56,12 @@ const CollectiveArts = () => {
   const [catalog, setCatalog] = useState<CatalogItem[]>([]);
 
   useEffect(() => {
-    fetch('/data/collective_arts_summary.json')
+    fetch(`${import.meta.env.BASE_URL}data/collective_arts_summary.json`)
       .then(res => res.json())
       .then(data => setSummary(data))
       .catch(err => console.error('Failed to load summary', err));
 
-    fetch('/data/collective_arts_catalog.json')
+    fetch(`${import.meta.env.BASE_URL}data/collective_arts_catalog.json`)
       .then(res => res.json())
       .then(data => setCatalog(data))
       .catch(err => console.error('Failed to load catalog', err));

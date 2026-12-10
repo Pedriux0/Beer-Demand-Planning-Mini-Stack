@@ -25,7 +25,7 @@ const Catalog = () => {
   const [products, setProducts] = useState<ProductRow[]>([]);
 
   useEffect(() => {
-    Papa.parse<ProductRow>('/data/dim_product.csv', {
+    Papa.parse<ProductRow>(`${import.meta.env.BASE_URL}data/dim_product.csv`, {
       download: true,
       header: true,
       complete: (results) => {

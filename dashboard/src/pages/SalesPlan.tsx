@@ -35,7 +35,7 @@ const SalesPlan = () => {
   const [forecastRows, setForecastRows] = useState<ForecastRow[]>([]);
 
   useEffect(() => {
-    Papa.parse<PlanRow>('/data/production_plan_weekly.csv', {
+    Papa.parse<PlanRow>(`${import.meta.env.BASE_URL}data/production_plan_weekly.csv`, {
       download: true,
       header: true,
       complete: results => {
@@ -44,7 +44,7 @@ const SalesPlan = () => {
       }
     });
 
-    Papa.parse<ForecastRow>('/data/forecast_daily.csv', {
+    Papa.parse<ForecastRow>(`${import.meta.env.BASE_URL}data/forecast_daily.csv`, {
       download: true,
       header: true,
       dynamicTyping: true,

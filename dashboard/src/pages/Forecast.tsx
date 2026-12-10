@@ -22,7 +22,7 @@ const Forecast = () => {
     const [selectedSku, setSelectedSku] = useState<string>('');
 
     useEffect(() => {
-        Papa.parse<ForecastData>('/data/forecast_daily.csv', {
+        Papa.parse<ForecastData>(`${import.meta.env.BASE_URL}data/forecast_daily.csv`, {
             download: true,
             header: true,
             dynamicTyping: true,
