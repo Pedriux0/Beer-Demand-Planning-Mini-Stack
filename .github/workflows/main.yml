@@ -4,6 +4,7 @@ name: Beer Planning Pipeline & Dashboard
 on:
   push:
     branches: ["main"]
+  pull_request:
   schedule:
     - cron: "0 8 * * *" # Daily at 8am UTC
   workflow_dispatch:
